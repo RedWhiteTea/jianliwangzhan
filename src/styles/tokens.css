@@ -1,0 +1,130 @@
+/* ------------------------------------------------------------------
+   Design tokens
+   全站颜色、字体、间距、阴影与动效曲线都从这里取材。
+   改主题时优先改这里，而不是零散地覆盖组件样式。
+------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* 字体 */
+  --font-sans: 'Manrope Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Instrument Serif', 'Songti SC', 'STSong', Georgia, 'Times New Roman', serif;
+  --font-mono: 'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  /* 底色与文字 */
+  --bg: #f3efe6;
+  --bg-soft: #ebe6da;
+  --bg-deep: #e2dccf;
+  --surface: #fbf8f2;
+  --surface-strong: #ffffff;
+  --ink: #181611;
+  --ink-soft: #4b473d;
+  --muted: #676154;
+  --faint: #8e8779;
+  --line: rgba(24, 22, 17, 0.13);
+  --line-strong: rgba(24, 22, 17, 0.24);
+
+  /* 强调色 */
+  --accent: #2a43e4;
+  --accent-solid: #2a43e4;
+  --accent-solid-hover: #1e33c2;
+  --accent-soft: #e7e9fd;
+  --accent-soft-strong: #d8dcfd;
+  --accent-ink: #1a2a8f;
+  --accent-glow: rgba(42, 67, 228, 0.24);
+  --lime: #ddf56a;
+  --peach: #e8b183;
+
+  /* 始终深色的面板与视觉稿 */
+  --panel: #171612;
+  --panel-2: #22201a;
+  --panel-ink: #f4efe5;
+  --panel-muted: #bdb6a8;
+  --panel-line: rgba(244, 239, 229, 0.14);
+
+  /* 页头 */
+  --header-bg: rgba(243, 239, 230, 0.78);
+  --header-bg-scrolled: rgba(247, 243, 235, 0.93);
+  --header-border: rgba(24, 22, 17, 0.1);
+
+  /* Contact / Footer（始终为深色） */
+  --contact-bg: #171612;
+  --contact-bg-soft: #201e18;
+  --contact-ink: #f4efe5;
+  --contact-muted: #b9b2a4;
+  --contact-line: rgba(244, 239, 229, 0.16);
+  --contact-accent: #aab6ff;
+
+  /* 阴影 */
+  --shadow-sm: 0 2px 8px rgba(24, 22, 17, 0.05);
+  --shadow-md: 0 16px 40px -24px rgba(24, 22, 17, 0.34);
+  --shadow-lg: 0 36px 80px -36px rgba(24, 22, 17, 0.46);
+  --card-shadow: 0 26px 60px -42px rgba(24, 22, 17, 0.5);
+
+  /* 尺寸 */
+  --container: 1200px;
+  --gutter: clamp(20px, 4.2vw, 40px);
+  --header-height: 84px;
+  --section-y: clamp(76px, 9.5vw, 136px);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+
+  /* 动效 */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --focus: #2a43e4;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --bg: #12110d;
+  --bg-soft: #191812;
+  --bg-deep: #201e17;
+  --surface: #1c1a15;
+  --surface-strong: #22201a;
+  --ink: #f3eee4;
+  --ink-soft: #cbc4b7;
+  --muted: #9a9385;
+  --faint: #777163;
+  --line: rgba(243, 238, 228, 0.12);
+  --line-strong: rgba(243, 238, 228, 0.24);
+
+  --accent: #9aa8ff;
+  --accent-solid: #4a5fee;
+  --accent-solid-hover: #3d51d9;
+  --accent-soft: rgba(86, 106, 255, 0.16);
+  --accent-soft-strong: rgba(86, 106, 255, 0.26);
+  --accent-ink: #dde2ff;
+  --accent-glow: rgba(94, 113, 255, 0.28);
+
+  --panel: #201e18;
+  --panel-2: #2a2720;
+  --panel-ink: #f6f1e7;
+  --panel-muted: #beb6a7;
+  --panel-line: rgba(244, 239, 229, 0.14);
+
+  --header-bg: rgba(18, 17, 13, 0.76);
+  --header-bg-scrolled: rgba(22, 21, 16, 0.94);
+  --header-border: rgba(243, 238, 228, 0.1);
+
+  --contact-bg: #1d1b15;
+  --contact-bg-soft: #27241d;
+  --contact-ink: #f4efe5;
+  --contact-muted: #b9b2a4;
+  --contact-line: rgba(244, 239, 229, 0.16);
+  --contact-accent: #aab6ff;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 16px 40px -24px rgba(0, 0, 0, 0.66);
+  --shadow-lg: 0 36px 80px -36px rgba(0, 0, 0, 0.76);
+  --card-shadow: 0 26px 60px -42px rgba(0, 0, 0, 0.7);
+
+  --focus: #9aa8ff;
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F3EFE6" />
+    <title>易成杰 — 全栈工程师 · 2027 届</title>
+    <meta
+      name="description"
+      content="易成杰，湖南理工大学计算机科学与技术专业 2027 届本科生，求职方向为全栈工程师。熟悉 C/C++、Python 与 Web 开发，有学科竞赛与个人项目经历。"
+    />
+    <meta name="author" content="易成杰" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="易成杰 — 全栈工程师 · 2027 届" />
+    <meta
+      property="og:description"
+      content="湖南理工大学计算机科学与技术专业 2027 届本科生，求职方向为全栈工程师。做过学科竞赛项目与个人简历网站，正在寻找全栈开发方向的工作机会。"
+    />
+    <meta name="twitter:card" content="summary" />
+
+    <script>
+      // 在首屏渲染前恢复主题，避免亮暗模式闪烁
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('yjc-theme')
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          var dark = saved ? saved === 'dark' : prefersDark
+          if (dark) document.documentElement.classList.add('dark')
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+        } catch (error) {
+          // 忽略存储不可用的情况
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>
+      <p style="padding: 24px; font-family: sans-serif">
+        这个个人简历网站需要启用 JavaScript 才能浏览，请开启后刷新页面。
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

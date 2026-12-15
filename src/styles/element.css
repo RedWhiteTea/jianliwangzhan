@@ -1,0 +1,662 @@
+/* ------------------------------------------------------------------
+   Element Plus theme bridge
+   Element Plus provides accessible behaviour; the visual language
+   stays ours. Component-level overrides live here so teleported
+   surfaces (dialog / drawer / tooltip / message) keep the same theme.
+------------------------------------------------------------------- */
+
+/* ---------- 1. Theme variables ---------- */
+
+:root:root {
+  --el-color-primary: #2a43e4;
+  --el-color-primary-rgb: 42, 67, 228;
+  --el-color-primary-light-3: #5b6eeb;
+  --el-color-primary-light-5: #808ff1;
+  --el-color-primary-light-7: #aab5f6;
+  --el-color-primary-light-8: #c4ccf9;
+  --el-color-primary-light-9: #e7e9fd;
+  --el-color-primary-dark-2: #1d31b7;
+
+  --el-bg-color: var(--surface);
+  --el-bg-color-page: var(--bg);
+  --el-bg-color-overlay: var(--surface-strong);
+  --el-text-color-primary: var(--ink);
+  --el-text-color-regular: var(--ink-soft);
+  --el-text-color-secondary: var(--muted);
+  --el-text-color-placeholder: var(--faint);
+  --el-text-color-disabled: var(--faint);
+  --el-border-color: var(--line);
+  --el-border-color-light: var(--line);
+  --el-border-color-lighter: var(--line);
+  --el-border-color-extra-light: var(--line);
+  --el-border-color-dark: var(--line-strong);
+  --el-border-color-darker: var(--line-strong);
+  --el-fill-color: var(--bg-soft);
+  --el-fill-color-light: var(--bg-soft);
+  --el-fill-color-lighter: var(--surface);
+  --el-fill-color-extra-light: var(--surface);
+  --el-fill-color-dark: var(--bg-deep);
+  --el-fill-color-darker: var(--bg-deep);
+  --el-fill-color-blank: var(--surface);
+  --el-disabled-bg-color: var(--bg-soft);
+  --el-disabled-text-color: var(--faint);
+  --el-disabled-border-color: var(--line);
+
+  --el-font-family: var(--font-sans);
+  --el-font-size-base: 15px;
+  --el-font-weight-primary: 600;
+  --el-border-radius-base: 12px;
+  --el-border-radius-small: 8px;
+  --el-border-radius-round: 999px;
+
+  --el-overlay-color-lighter: rgba(12, 11, 8, 0.58);
+  --el-mask-color: rgba(243, 239, 230, 0.86);
+  --el-box-shadow-light: var(--shadow-md);
+}
+
+html.dark:root {
+  --el-color-primary: #4a5fee;
+  --el-color-primary-rgb: 74, 95, 238;
+  --el-color-primary-light-3: #6779f2;
+  --el-color-primary-light-5: #8594f5;
+  --el-color-primary-light-7: #a4aff8;
+  --el-color-primary-light-8: #b6bff9;
+  --el-color-primary-light-9: #1d2140;
+  --el-color-primary-dark-2: #3b4dcc;
+
+  --el-overlay-color-lighter: rgba(0, 0, 0, 0.68);
+  --el-mask-color: rgba(18, 17, 13, 0.86);
+}
+
+/* ---------- 2. Buttons ---------- */
+
+.el-button {
+  gap: 0.5rem;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: 999px;
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out),
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.el-button > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.el-button + .el-button {
+  margin-left: 0;
+}
+
+.el-button.el-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.el-button .el-icon {
+  font-size: 1.05em;
+}
+
+/* 直接放入默认插槽的 Element Plus 图标不会被自动包进 .el-icon，需要显式尺寸 */
+.el-button > span > svg {
+  display: block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+}
+
+.el-button.btn-round-icon.is-circle {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+.el-button.theme-toggle svg {
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.el-button.theme-toggle:hover svg {
+  transform: rotate(22deg);
+}
+
+.el-button.btn-main {
+  --el-button-bg-color: var(--accent-solid);
+  --el-button-border-color: var(--accent-solid);
+  --el-button-text-color: #fff;
+  --el-button-hover-bg-color: var(--accent-solid-hover);
+  --el-button-hover-border-color: var(--accent-solid-hover);
+  --el-button-hover-text-color: #fff;
+  --el-button-active-bg-color: var(--accent-solid-hover);
+  --el-button-active-border-color: var(--accent-solid-hover);
+  --el-button-active-text-color: #fff;
+  --el-button-outline-color: var(--accent);
+  height: 52px;
+  padding-inline: 26px;
+  font-size: 0.92rem;
+}
+
+.el-button.btn-main:hover {
+  box-shadow: 0 18px 32px -18px var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+.el-button.btn-outline {
+  --el-button-bg-color: transparent;
+  --el-button-border-color: var(--line-strong);
+  --el-button-text-color: var(--ink);
+  --el-button-hover-bg-color: var(--ink);
+  --el-button-hover-border-color: var(--ink);
+  --el-button-hover-text-color: var(--bg);
+  --el-button-active-bg-color: var(--ink);
+  --el-button-active-border-color: var(--ink);
+  --el-button-active-text-color: var(--bg);
+  --el-button-outline-color: var(--accent);
+  height: 52px;
+  padding-inline: 24px;
+  font-size: 0.92rem;
+}
+
+.el-button.btn-outline:hover {
+  transform: translateY(-2px);
+}
+
+.el-button.btn-small {
+  height: 42px;
+  padding-inline: 19px;
+  font-size: 0.83rem;
+}
+
+.el-button.btn-small.btn-main,
+.el-button.btn-small.btn-outline {
+  height: 42px;
+  padding-inline: 19px;
+  font-size: 0.83rem;
+}
+
+.el-button.btn-text {
+  --el-button-bg-color: transparent;
+  --el-button-border-color: transparent;
+  --el-button-text-color: var(--ink);
+  --el-button-hover-bg-color: transparent;
+  --el-button-hover-border-color: transparent;
+  --el-button-hover-text-color: var(--accent);
+  --el-button-active-bg-color: transparent;
+  --el-button-active-border-color: transparent;
+  --el-button-active-text-color: var(--accent);
+  height: auto;
+  padding: 0;
+  border-radius: 6px;
+}
+
+.el-button.btn-text:hover {
+  transform: translateX(2px);
+}
+
+.el-button.btn-round-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+.el-button.btn-round-icon:hover {
+  color: var(--bg);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.el-button.btn-round-icon .el-icon {
+  font-size: 1.02rem;
+}
+
+.el-button.btn-round-icon.btn-on-dark {
+  color: var(--contact-ink);
+  border-color: var(--contact-line);
+}
+
+.el-button.btn-round-icon.btn-on-dark:hover {
+  color: var(--contact-bg);
+  background: var(--contact-ink);
+  border-color: var(--contact-ink);
+}
+
+/* ---------- 3. Header navigation (ElMenu) ---------- */
+
+.site-nav__menu.el-menu {
+  --el-menu-bg-color: transparent;
+  --el-menu-text-color: var(--ink-soft);
+  --el-menu-hover-text-color: var(--ink);
+  --el-menu-hover-bg-color: transparent;
+  --el-menu-active-color: var(--ink);
+  --el-menu-border-color: transparent;
+  --el-menu-item-height: 40px;
+  --el-menu-horizontal-height: 42px;
+  --el-menu-item-font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 42px;
+  border-bottom: none;
+  background: transparent;
+}
+
+.site-nav__menu.el-menu--horizontal > .el-menu-item {
+  position: relative;
+  height: 40px;
+  padding: 0 14px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: 0.02em;
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease;
+}
+
+.site-nav__menu.el-menu--horizontal > .el-menu-item:hover,
+.site-nav__menu.el-menu--horizontal > .el-menu-item:focus {
+  color: var(--ink);
+  background: transparent;
+}
+
+.site-nav__menu.el-menu--horizontal > .el-menu-item.is-active {
+  color: var(--ink);
+  border-bottom-color: transparent;
+}
+
+.site-nav__menu.el-menu--horizontal > .el-menu-item.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 16px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 999px;
+  transform: translateX(-50%);
+}
+
+/* ---------- 4. Mobile drawer ---------- */
+
+body .el-overlay {
+  background-color: rgba(12, 11, 8, 0.58);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+body .el-drawer {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.el-drawer__body {
+  padding: 0;
+}
+
+/* ---------- 5. Project dialog ---------- */
+
+.el-overlay-dialog {
+  padding: clamp(14px, 2.6vw, 30px);
+}
+
+.project-dialog.el-dialog {
+  --el-dialog-bg-color: var(--surface);
+  max-width: 100%;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-dialog .el-dialog__header {
+  padding: 0;
+  margin: 0;
+}
+
+.project-dialog .el-dialog__body {
+  padding: 0;
+  color: var(--ink);
+}
+
+.project-dialog__scroll {
+  max-height: min(80vh, 880px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.project-dialog__scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.project-dialog__scroll::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+/* ---------- 6. Tabs ---------- */
+
+.skills-tabs.el-tabs {
+  color: var(--ink);
+}
+
+.skills-tabs .el-tabs__header {
+  margin: 0 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.skills-tabs .el-tabs__nav-wrap::after {
+  display: none;
+}
+
+.skills-tabs .el-tabs__nav {
+  gap: 4px;
+}
+
+.skills-tabs .el-tabs__item {
+  height: 48px;
+  padding: 0 14px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
+}
+
+.skills-tabs .el-tabs__item:hover {
+  color: var(--ink);
+}
+
+.skills-tabs .el-tabs__item.is-active {
+  color: var(--ink);
+}
+
+.skills-tabs .el-tabs__active-bar {
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.skills-tabs .el-tabs__content {
+  overflow: visible;
+}
+
+/* ---------- 7. Segmented filter ---------- */
+
+.project-filter.el-segmented {
+  --el-segmented-bg-color: transparent;
+  --el-segmented-color: var(--ink-soft);
+  --el-segmented-item-selected-bg-color: var(--ink);
+  --el-segmented-item-selected-color: var(--bg);
+  --el-segmented-item-hover-bg-color: var(--bg-soft);
+  --el-segmented-item-hover-color: var(--ink);
+  --el-segmented-item-active-bg-color: var(--bg-deep);
+  padding: 4px;
+  font-family: inherit;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.project-filter .el-segmented__group {
+  gap: 2px;
+}
+
+.project-filter .el-segmented__item {
+  height: 34px;
+  min-height: 34px;
+  padding: 0 15px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.project-filter .el-segmented__item-selected {
+  border-radius: 999px;
+}
+
+@media (max-width: 430px) {
+  .project-filter .el-segmented__item {
+    padding: 0 10px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .project-filter .el-segmented__group {
+    gap: 0;
+  }
+
+  .project-filter .el-segmented__item {
+    padding: 0 7px;
+    font-size: 0.73rem;
+  }
+}
+
+/* ---------- 8. Tags ---------- */
+
+.el-tag.tech-tag {
+  --el-tag-bg-color: transparent;
+  --el-tag-border-color: var(--line);
+  --el-tag-text-color: var(--ink-soft);
+  --el-tag-hover-color: var(--ink);
+  height: 28px;
+  padding: 0 11px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  background: transparent;
+  border-color: var(--line);
+  border-radius: 999px;
+}
+
+.el-tag.tech-tag .el-tag__content {
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.el-tag.tool-tag {
+  --el-tag-bg-color: transparent;
+  --el-tag-border-color: var(--line);
+  --el-tag-text-color: var(--ink-soft);
+  height: 32px;
+  padding: 0 13px;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: transparent;
+  border-color: var(--line);
+  border-radius: 999px;
+}
+
+/* ---------- 9. Timeline ---------- */
+
+.career-timeline.el-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.career-timeline .el-timeline-item {
+  position: relative;
+  padding-bottom: 30px;
+}
+
+.career-timeline .el-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.career-timeline .el-timeline-item__tail {
+  top: 22px;
+  left: 7px;
+  height: calc(100% - 12px);
+  border-left: 1px solid var(--line-strong);
+}
+
+.career-timeline .el-timeline-item:last-child .el-timeline-item__tail {
+  display: none;
+}
+
+.career-timeline .el-timeline-item__node {
+  top: 0;
+  left: 0;
+  width: 15px;
+  height: 15px;
+  background: var(--bg-soft);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: 0 0 0 5px var(--bg-soft);
+}
+
+.career-timeline .el-timeline-item__node.is-hollow {
+  background: var(--bg-soft);
+}
+
+.career-timeline .el-timeline-item__node--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+.career-timeline .el-timeline-item__wrapper {
+  top: 0;
+  padding-left: 40px;
+}
+
+/* ---------- 10. Statistic ---------- */
+
+.stat .el-statistic {
+  --el-statistic-content-color: var(--ink);
+}
+
+.stat .el-statistic__content {
+  display: flex;
+  align-items: baseline;
+  gap: 0.1rem;
+  line-height: 0.9;
+}
+
+.stat .el-statistic__number,
+.stat .el-statistic__value {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 4.8vw, 4.5rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.stat .el-statistic__suffix {
+  margin-left: 0;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.3vw, 2rem);
+  line-height: 1;
+}
+
+/* ---------- 11. Back to top ---------- */
+
+.el-backtop {
+  z-index: 60;
+  width: 44px;
+  height: 44px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.25s var(--ease-out);
+}
+
+.el-backtop:hover {
+  color: var(--bg);
+  background: var(--ink);
+  transform: translateY(-3px);
+}
+
+.el-backtop .el-icon {
+  font-size: 1.05rem;
+}
+
+/* ---------- 12. Tooltip / message ---------- */
+
+body .el-popper.is-dark {
+  padding: 7px 11px;
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  background: var(--ink);
+  border: none;
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+}
+
+body .el-popper.is-dark .el-popper__arrow::before {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+body .el-message {
+  --el-message-bg-color: var(--surface-strong);
+  --el-message-border-color: var(--line);
+  --el-message-text-color: var(--ink);
+  padding: 12px 18px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  background-color: var(--surface-strong);
+  border-color: var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- 13. Result (404) ---------- */
+
+.el-result {
+  padding: 40px 20px;
+}
+
+.el-result__title p {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.el-result__subtitle p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.el-result__icon svg {
+  width: 76px;
+  height: 76px;
+}
+
+/* ---------- 14. Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .el-button,
+  .el-backtop {
+    transition: none;
+  }
+}
