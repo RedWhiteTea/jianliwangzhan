@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { Brush, Cpu, DataAnalysis, Monitor, SetUp } from '@element-plus/icons-vue'
+import { Brush, Connection, Cpu, DataAnalysis, Monitor, SetUp } from '@element-plus/icons-vue'
 
 import SectionHeading from '../SectionHeading.vue'
 import { profile, sections } from '../../data/profile'
@@ -8,6 +8,7 @@ import { profile, sections } from '../../data/profile'
 const iconMap = {
   Cpu,
   Monitor,
+  Connection,
   SetUp,
   Brush,
   DataAnalysis,

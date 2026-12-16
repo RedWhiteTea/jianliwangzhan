@@ -28,6 +28,37 @@
 
 ## 文件结构和位置
 
+```text
+个人简历网站/
+├── docs/                                  截图和当前 PDF
+│   ├── preview-home.png
+│   ├── preview-projects.png
+│   ├── preview-resume.png
+│   └── 易成杰-简历.pdf
+├── public/
+├── src/
+│   ├── assets/
+│   │   ├── project-website.jpg
+│   │   └── project-contest.jpg
+│   ├── components/
+│   │   ├── ProjectVisual.vue               三个项目封面
+│   │   └── sections/                       首屏、关于、在校经历、项目、技能、教育、联系
+│   ├── data/
+│   │   └── profile.js                      所有内容
+│   ├── router/
+│   ├── styles/
+│   │   ├── tokens.css                      颜色、字体、圆角等设计变量
+│   │   └── element.css                     Element Plus 的主题覆盖
+│   ├── views/
+│   │   └── ResumeView.vue                  打印版简历
+│   ├── App.vue
+│   └── main.js
+├── dist/                                   构建产物
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
 - `src/data/profile.js`：所有内容
 - `src/styles/tokens.css`：颜色、字体、圆角这些设计变量
 - `src/styles/element.css`：Element Plus 的主题覆盖
@@ -39,6 +70,6 @@
 
 ## 别的什么
 
-使用AI进行了辅助制作
+-使用了Deepseek Harness辅助制作，大肥鱼很好用
 
-这个网站按理说应该会线上部署一个月，因为我没什么钱只租得起一个月
+-这个网站按理说应该会线上部署一个月，因为我没什么钱只租得起一个月

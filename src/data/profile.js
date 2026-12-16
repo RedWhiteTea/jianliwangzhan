@@ -52,7 +52,7 @@ export const profile = {
 
   about: {
     paragraphs: [
-      '我是易成杰，湖南理工大学计算机科学与技术专业 2027 届本科生，求职方向为全栈工程师。目前主要使用 C/C++、Python 与 MySQL，也能完成 HTML/CSS/JavaScript 的前端页面与后端接口开发。',
+      '我是易成杰，湖南理工大学计算机科学与技术专业 2027 届本科生，求职方向为全栈工程师。目前主要使用 C/C++、Python、MySQL 与 Node.js/Express，也能完成 HTML/CSS/JavaScript 的前端页面与后端接口开发。',
       '在校期间，我做过课程设计与学科竞赛项目；在湖南省大学生化学化工学科竞赛中担任主程序，负责数据处理、算法程序与演示程序；也曾在图书馆创客社担任主持部部长，负责主持人选拔、培训与排班，策划读书分享会和新生入馆教育等活动。',
       '我的项目经验还不算多，但遇到问题习惯先拆解再验证，沟通主动、能按节点交付；希望在开发岗位上持续积累，成长为可靠的全栈工程师。',
     ],
@@ -112,21 +112,22 @@ export const profile = {
       nameEn: 'Personal Portfolio',
       category: '个人项目',
       year: '2026',
-      role: '开发实践',
+      role: '全栈开发',
       cover: 'website',
       summary:
-        '用 Vue 3、Vite 与 Element Plus 搭建的个人简历与作品集网站，把简历做成了可浏览、可交互、可打印的线上页面。',
+        '用 Vue 3、Element Plus、Node.js/Express 与 MySQL 搭建的个人简历网站，包含在线简历、留言板和管理后台。',
       description:
-        '这个网站本身：包含个人介绍、在校经历、项目、技能与联系方式，支持亮暗主题、项目详情弹窗和 A4 单页简历打印，适配手机与电脑。',
+        '这个网站本身：包含个人介绍、在校经历、三个项目、技能与联系方式，并增加了一个带角色权限的留言系统。游客可以直接留言，管理员登录后台审核、隐藏或删除；页面支持亮暗主题、项目详情弹窗和 A4 单页简历打印。',
       challenge:
-        '作为求职作品的一部分，需要让招聘方在短时间内看清我的经历与能力，同时兼顾亮暗主题、移动端布局、弹窗交互与 A4 打印排版等细节。',
+        '项目起初是纯静态网站。要在求职作品里再往前一步，需要让访客真正留下信息，同时保证后台管理安全、数据持久化，并且不破坏原有静态页面的体验。',
       solution:
-        '我负责整理内容与页面需求，并借助 AI 编程助手完成 Vue 3 页面实现与调试：用 Element Plus 搭建交互组件并按需引入，用 CSS 变量实现亮暗主题，并针对 320–1440px 屏幕与 A4 打印做了多轮调整。',
+        '我负责需求梳理、内容整理与前后端联调，并借助 AI 编程助手完成 Vue 3 页面、Express API、MySQL 数据表和 Cookie + JWT 管理员鉴权的实现与调试：用 Express 提供留言查询、提交、审核、隐藏和删除接口，用 MySQL 保存留言并区分管理员与游客角色，同时加了输入校验、蜜罐字段和请求限流。',
       results: [
-        '完成首页、项目详情弹窗、亮暗主题、A4 单页简历与 404 页面',
-        '通过 320–1440px 响应式、键盘操作与基础无障碍检查',
+        '在简历网站中加入留言板和管理后台：游客可浏览、提交留言；管理员可审核、隐藏、删除',
+        '使用 MySQL 保存留言与角色，接口加入输入校验、登录鉴权和请求限流',
+        '保留亮暗主题、响应式布局、A4 单页简历与原有项目展示',
       ],
-      tech: ['Vue 3', 'Vite', 'Element Plus', 'Vue Router', 'CSS 变量'],
+      tech: ['Vue 3', 'Element Plus', 'Node.js', 'Express', 'MySQL', 'RESTful API'],
       links: [],
     },
     {
@@ -209,9 +210,24 @@ export const profile = {
       items: [
         { name: 'HTML / CSS / JavaScript', note: '能制作前端页面、响应式布局与基础交互' },
         { name: 'Web 应用开发', note: '课程学习与个人项目实践，了解前后端基本流程' },
-        { name: 'MySQL', note: '基础查询、表结构设计与数据操作' },
+        { name: 'MySQL', note: '在留言系统中做了表结构设计、索引与联表查询' },
         { name: 'MSSQL', note: '课程与练习中使用过的基础操作' },
         { name: '接口调试', note: '使用 Postman 进行接口测试与联调' },
+      ],
+    },
+    {
+      id: 'backend',
+      name: '后端与接口',
+      short: '后端',
+      en: 'Backend & API',
+      icon: 'Connection',
+      description: '在个人简历网站的留言系统里实际用过的服务端与接口能力。',
+      items: [
+        { name: 'Node.js / Express', note: '搭建留言 API 和静态资源服务，处理请求与错误' },
+        { name: 'RESTful API', note: '实现留言查询、提交、审核、隐藏和删除接口' },
+        { name: 'Cookie + JWT', note: '管理员登录鉴权，游客接口与后台接口按角色区分' },
+        { name: '输入校验与限流', note: '服务端校验、蜜罐字段和基于 IP 的请求频率限制' },
+        { name: '部署与运行', note: '用环境变量管理数据库和密钥，提供健康检查接口' },
       ],
     },
     {
@@ -249,7 +265,7 @@ export const profile = {
   skillsNote:
     '我还在持续补齐自己的技术栈。遇到不会的内容，先查文档、动手试，再把过程记下来；与其把名词堆得很满，我更愿意把用过的东西讲清楚。',
 
-  toolbelt: ['VS Code', 'IDEA', 'Postman', 'Git', 'MySQL', 'MSSQL', 'Office', 'Vite'],
+  toolbelt: ['VS Code', 'IDEA', 'Postman', 'Git', 'Node.js', 'Express', 'MySQL', 'MSSQL', 'Office', 'Vite'],
 
   education: [
     {
@@ -293,7 +309,7 @@ export const profile = {
   ],
 
   resumeSummary:
-    '计算机科学与技术专业 2027 届本科生，求职方向为全栈工程师；平均绩点 3.5/4.0，专业排名前 25%。熟悉 C/C++、Python 与 MySQL，能完成前端页面与后端接口开发；有学科竞赛与校园活动经历，习惯先拆解问题再验证，希望在实际项目中持续积累工程经验。',
+    '计算机科学与技术专业 2027 届本科生，求职方向为全栈工程师；平均绩点 3.5/4.0，专业排名前 25%。熟悉 C/C++、Python、JavaScript 与 MySQL，能用 Vue 3、Node.js/Express 完成前端页面与后端接口开发；有学科竞赛、校园活动和个人项目经历，习惯先拆解问题再验证，希望在实际项目中持续积累工程经验。',
 
   footerNote: '保持学习，也保持行动。',
 }
@@ -329,8 +345,14 @@ export const sections = {
     title: '保持学习，\n也保持好奇。',
     lead: '学历与证书只是阶段性的记录，真正重要的是把学到的东西用起来，并保持继续学习的劲头。',
   },
-  contact: {
+  guestbook: {
     index: '06',
+    eyebrow: 'Guestbook',
+    title: '留一句话，\n我们再认识一点。',
+    lead: '招聘、项目交流，或者只是路过打个招呼，都欢迎在这里留言。留言审核通过后会展示在下方。',
+  },
+  contact: {
+    index: '07',
     eyebrow: 'Say hello',
     title: '下一段旅程，\n一起走吧？',
     lead: '我目前正在寻找全栈开发方向的工作机会，也乐于聊聊项目、技术学习和成长。欢迎联系我。',
@@ -342,11 +364,12 @@ export const navItems = [
   { id: 'experience', label: '经历', en: 'Campus' },
   { id: 'projects', label: '项目', en: 'Projects' },
   { id: 'skills', label: '技能', en: 'Skills' },
+  { id: 'guestbook', label: '留言', en: 'Guestbook' },
   { id: 'contact', label: '联系', en: 'Contact' },
 ]
 
 export const siteMeta = {
   title: '易成杰 — 全栈工程师 · 2027 届',
   description:
-    '易成杰，湖南理工大学计算机科学与技术专业 2027 届本科生，求职方向为全栈工程师。熟悉 C/C++、Python 与 Web 开发，有学科竞赛与个人项目经历。',
+    '易成杰，湖南理工大学计算机科学与技术专业 2027 届本科生，求职方向为全栈工程师。熟悉 Vue 3、Node.js/Express 与 MySQL，做过个人简历网站、留言系统和学科竞赛项目。',
 }

@@ -1,4 +1,5 @@
 <script setup>
+import { defineAsyncComponent } from 'vue'
 import { ArrowUp } from '@element-plus/icons-vue'
 
 import SiteHeader from '../components/SiteHeader.vue'
@@ -10,6 +11,11 @@ import ProjectsSection from '../components/sections/ProjectsSection.vue'
 import SkillsSection from '../components/sections/SkillsSection.vue'
 import EducationSection from '../components/sections/EducationSection.vue'
 import ContactSection from '../components/sections/ContactSection.vue'
+
+// 留言区在页面靠下的位置，单独拆包，避免 Element Plus 表单组件把首屏主包撑大
+const GuestbookSection = defineAsyncComponent(
+  () => import('../components/sections/GuestbookSection.vue'),
+)
 </script>
 
 <template>
@@ -25,6 +31,7 @@ import ContactSection from '../components/sections/ContactSection.vue'
       <ProjectsSection />
       <SkillsSection />
       <EducationSection />
+      <GuestbookSection />
       <ContactSection />
     </main>
 

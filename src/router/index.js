@@ -23,6 +23,16 @@ const routes = [
     },
   },
   {
+    path: '/admin',
+    name: 'admin',
+    component: () => import('../views/AdminView.vue'),
+    meta: {
+      title: `留言管理 · ${profile.name}`,
+      description: '简历网站的管理后台，用于审核和管理留言。',
+      robots: 'noindex, nofollow',
+    },
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('../views/NotFoundView.vue'),
@@ -55,6 +65,18 @@ router.afterEach((to) => {
   const description = document.querySelector('meta[name="description"]')
   if (description) {
     description.setAttribute('content', to.meta.description || siteMeta.description)
+  }
+
+  let robots = document.querySelector('meta[name="robots"]')
+  if (to.meta.robots) {
+    if (!robots) {
+      robots = document.createElement('meta')
+      robots.setAttribute('name', 'robots')
+      document.head.appendChild(robots)
+    }
+    robots.setAttribute('content', to.meta.robots)
+  } else if (robots) {
+    robots.remove()
   }
 })
 
