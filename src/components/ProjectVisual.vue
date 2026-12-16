@@ -47,9 +47,9 @@ const cover = computed(() => covers[props.variant] || covers.website)
             <small>Welcome to the library</small>
           </div>
           <div class="club-ticket club-ticket--three">
-            <span class="club-ticket__num">03 / TEAM</span>
-            <strong>主持培训与排班</strong>
-            <small>Host team / since 2023</small>
+            <span class="club-ticket__num">03 / LIBRARY</span>
+            <strong>图书馆兼职</strong>
+            <small>Library part-time</small>
           </div>
         </div>
 

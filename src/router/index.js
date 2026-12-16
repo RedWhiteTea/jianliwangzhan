@@ -14,15 +14,6 @@ const routes = [
     },
   },
   {
-    path: '/resume',
-    name: 'resume',
-    component: () => import('../views/ResumeView.vue'),
-    meta: {
-      title: `简历 · ${profile.name}`,
-      description: `${profile.name}的个人简历，${profile.role}，${profile.roleEn}。`,
-    },
-  },
-  {
     path: '/admin',
     name: 'admin',
     component: () => import('../views/AdminView.vue'),

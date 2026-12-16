@@ -111,7 +111,7 @@ watch(
               <dd>{{ current.role }}</dd>
             </div>
             <div>
-              <dt>年份</dt>
+              <dt>时间</dt>
               <dd>{{ current.year }}</dd>
             </div>
             <div>

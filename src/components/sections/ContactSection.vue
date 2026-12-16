@@ -88,7 +88,7 @@ async function copyEmail() {
 
         <dl class="contact-card__meta">
           <div>
-            <dt>Based in</dt>
+            <dt>Job city</dt>
             <dd>{{ profile.location }}</dd>
           </div>
           <div>
@@ -101,6 +101,10 @@ async function copyEmail() {
               <span class="contact-card__dot" aria-hidden="true"></span>
               {{ profile.availability }}
             </dd>
+          </div>
+          <div>
+            <dt>Internship</dt>
+            <dd>{{ profile.internshipLine }}</dd>
           </div>
           <div>
             <dt>Reply</dt>

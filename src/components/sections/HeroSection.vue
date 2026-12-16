@@ -1,20 +1,13 @@
 <script setup>
-import { useRouter } from 'vue-router'
-import { ArrowDown, Download, TopRight } from '@element-plus/icons-vue'
+import { ArrowDown, TopRight } from '@element-plus/icons-vue'
 
 import { profile } from '../../data/profile'
 import { scrollToSection } from '../../utils/scroll'
 
-const router = useRouter()
 const heroCode = profile.hero.code
 
 function goToProjects() {
   scrollToSection('projects')
-}
-
-function openResume() {
-  const { href } = router.resolve({ name: 'resume' })
-  window.open(href, '_blank', 'noopener,noreferrer')
 }
 </script>
 
@@ -30,6 +23,7 @@ function openResume() {
             {{ profile.availability }}
           </span>
           <span class="hero__location">{{ profile.gradLine }}</span>
+          <span class="hero__location">{{ profile.internshipLine }}</span>
         </div>
 
         <p class="hero__kicker" v-reveal="80">
@@ -68,14 +62,6 @@ function openResume() {
           <ElButton class="btn-main" @click="goToProjects">
             {{ profile.hero.primaryCta }}
             <ArrowDown />
-          </ElButton>
-          <ElButton
-            class="btn-outline"
-            aria-label="查看简历（在新标签页打开）"
-            @click="openResume"
-          >
-            <Download />
-            {{ profile.hero.secondaryCta }}
           </ElButton>
         </div>
 

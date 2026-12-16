@@ -2,14 +2,11 @@
 
 此项目只用于个人前端技术展示
 
-页面用 Vue 3 和 Vite 写，UI 组件用的是 Element Plus，路由是 Vue Router。支持亮 / 暗主题、项目筛选和详情弹窗、移动端布局，另外有一个 A4 单页的简历打印版。想看实际效果可以直接看截图：
+页面用 Vue 3 和 Vite 写，UI 组件用的是 Element Plus，路由是 Vue Router。支持亮 / 暗主题、项目筛选和详情弹窗、移动端布局。想看实际效果可以直接看截图：
 
 ![首页](docs/preview-home.png)
 
 ![项目区](docs/preview-projects.png)
-
-![打印版简历](docs/preview-resume.png)
-
 
 ## 环境
 
@@ -30,11 +27,9 @@
 
 ```text
 个人简历网站/
-├── docs/                                  截图和当前 PDF
+├── docs/                                  截图
 │   ├── preview-home.png
-│   ├── preview-projects.png
-│   ├── preview-resume.png
-│   └── 易成杰-简历.pdf
+│   └── preview-projects.png
 ├── public/
 ├── src/
 │   ├── assets/
@@ -50,7 +45,9 @@
 │   │   ├── tokens.css                      颜色、字体、圆角等设计变量
 │   │   └── element.css                     Element Plus 的主题覆盖
 │   ├── views/
-│   │   └── ResumeView.vue                  打印版简历
+│   │   ├── HomeView.vue                     首页
+│   │   ├── AdminView.vue                    留言管理后台
+│   │   └── NotFoundView.vue                 404 页面
 │   ├── App.vue
 │   └── main.js
 ├── dist/                                   构建产物
@@ -64,9 +61,9 @@
 - `src/styles/element.css`：Element Plus 的主题覆盖
 - `src/components/sections/`：首屏、关于、在校经历、项目、技能、教育、联系
 - `src/components/ProjectVisual.vue`：三个项目封面
-- `src/views/ResumeView.vue`：打印版简历
-- `docs/`：README 用的截图和当前 PDF
+- `docs/`：README 用的截图
 - `dist/`：构建产物
+
 
 ## 别的什么
 
